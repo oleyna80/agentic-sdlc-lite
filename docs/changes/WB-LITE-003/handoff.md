@@ -1,4 +1,15 @@
-# WB-LITE-003 — proposed revision awaiting exact Owner acceptance
+# WB-LITE-003 — revised P ready for Owner decision
+
+2026-12-20. Same PR #16 branch, local only. [OD-SK-06](owner-decisions.md) at `526f525719818dde07214e771b73cfd16dbae6ba` accepts Spec `c1c34598438d4efc3a81d09cc48dd99363153102` (blob `8e2bcd42f01b376c065c89161b63b0669b3c0fee`).
+
+- [Plan P](../../projects/wb-lite-003-universal-skills/plan.md) at `c82c6e5bf46331d483c1cd2010d173425a3ddecf`, blob `1d152c0fc5ed9b11d3e0ebf10481f8ab95fb9a80`.
+- [PROJECT READY](stage-critic.md) at `070f7b1b02d51b5da83c8436e03b87a825507a7b`, blob `59a3f03b65d827ac2377450e74b74c2bd7f96515`. P4-N1 addressed by this checkpoint. No Stage decision on W4.
+- Fourteen AC mapped. Five proposed edits. Source and corpus unchanged. Local diff checks from B and PR merge base passed at P. Remote main observed at `5883ac6c6989437828651284a5c31b5a2f6fd6dc`, PR head at B. Refresh before delivery.
+- Await exact Owner P approval and local delegation before W4 and independent Stage review. No implementation, hosted CI on this candidate, push or merge. Earlier next steps below are historical.
+
+## Previous proposal checkpoint
+
+WB-LITE-003 — proposed revision awaiting exact Owner acceptance
 
 2026-12-20. Owner endorsed practical comparisons and revision drafting on the branch of Draft PR #16 at `9ca9042c9b4fcfeda6c9b5bf89d51a18f49530de`. Local commits only. No push or merge.
 
