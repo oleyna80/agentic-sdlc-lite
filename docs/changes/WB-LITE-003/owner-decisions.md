@@ -38,3 +38,11 @@ On 2026-10-23 in the ongoing ChatGPT conversation, the Owner explicitly said: �
 - **Not implied:** W-S1 READY, writing eleven Skills ahead of W-S2, any scored eval PASS, source Reviewer/Verifier PASS, broad installation/configuration/CI/security edits, merge PR #16, direct main push, deployment or final Owner merge GO.
 
 The historical OD-SK-04 “Still NOT authorized” paragraph refers to the **earlier Spec-only approval point** and is superseded for P/W preparation by OD-SK-05. Frozen Spec/P text remains unmodified; later statuses reside in this task-local record and handoff.
+
+## OD-SK-06 — revised Spec acceptance, 2026-12-20
+
+Owner in the active Codex conversation responded to the exact candidate presented for WB-LITE-003 with “принимаю Spec, переходи к плану”.
+
+- Repository `oleyna80/agentic-sdlc-lite`, project `wb-lite-003-universal-skills`, initiative #8.
+- Accepted `docs/projects/wb-lite-003-universal-skills/spec.md` at `c1c34598438d4efc3a81d09cc48dd99363153102`, blob `8e2bcd42f01b376c065c89161b63b0669b3c0fee`, including AC-SK-01 through AC-SK-14 and the source-only evaluation boundary.
+- Prepare the replacement P and obtain independent Project Critic review locally. Previous P and W-S3 grants do not transfer. No implementation, push, merge or runtime evaluation authorized by this decision. The earlier exact revisions and their evidence remain historical.
