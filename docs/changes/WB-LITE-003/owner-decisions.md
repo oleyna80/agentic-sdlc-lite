@@ -46,3 +46,11 @@ Owner in the active Codex conversation responded to the exact candidate presente
 - Repository `oleyna80/agentic-sdlc-lite`, project `wb-lite-003-universal-skills`, initiative #8.
 - Accepted `docs/projects/wb-lite-003-universal-skills/spec.md` at `c1c34598438d4efc3a81d09cc48dd99363153102`, blob `8e2bcd42f01b376c065c89161b63b0669b3c0fee`, including AC-SK-01 through AC-SK-14 and the source-only evaluation boundary.
 - Prepare the replacement P and obtain independent Project Critic review locally. Previous P and W-S3 grants do not transfer. No implementation, push, merge or runtime evaluation authorized by this decision. The earlier exact revisions and their evidence remain historical.
+
+## OD-SK-07 — exact P approval and local implementation, 2026-12-20
+
+Owner replied “утверждаю план. начинаем внедрение.” to the exact P and six-step local delegation presented after independent Project READY.
+
+- `oleyna80/agentic-sdlc-lite`, WB-LITE-003, project `wb-lite-003-universal-skills`. Approved `docs/projects/wb-lite-003-universal-skills/plan.md` at `c82c6e5bf46331d483c1cd2010d173425a3ddecf`, blob `1d152c0fc5ed9b11d3e0ebf10481f8ab95fb9a80`, under OD-SK-06.
+- Independent PROJECT READY in `docs/changes/WB-LITE-003/stage-critic.md` at `070f7b1b02d51b5da83c8436e03b87a825507a7b`, blob `59a3f03b65d827ac2377450e74b74c2bd7f96515`.
+- Prepare W4 and obtain independent Stage READY before Coder. Use separate native Codex missions, bounded correction cycles, independent same-S Reviewer and Verifier, and local commits through candidate H. Stop before push. Publication, hosted CI and merge remain separate.
