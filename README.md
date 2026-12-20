@@ -21,3 +21,40 @@
 **Provenance and gates:** project P READY means only ready for Owner review; stage W READY plus approved P/conformance and actual permissions permits Coder; actual source assurance binds a single S and current-head CI binds delivery H. `DELIVERY_READY` is not task COMPLETE, merge or deployment. Task CHECKPOINT requirements depend on interruption, significance and parallel writers.
 
 SDLC Lite is a documented workflow, **not** certified technical isolation. Significant changes to security or agent authority are significant even when Markdown-only. Original historic decisions/legacy contracts retain their SHA and verdict.
+
+## Optional saved-document check
+
+From a repository root run `sdlc-document <kind> <relative-path>` on a saved UTF-8 file. For example, run `sdlc-document spec docs/projects/issue-010-documentation-model/spec.md`. This advisory CommonMark check reads stable regular files in the working tree. It cannot establish plan conformance or replace review.
+
+- `intent`, `spec` and `plan` use `docs/projects/<project-id>/<kind>.md`. The directory ID must be lowercase ASCII kebab-case.
+- `work-block` uses `docs/changes/<task-id>/work-block.md`. These four kinds need one nonempty H1 and named H2 sections with content.
+- `report` checks nonblank Markdown under `docs/changes/<task-id>/`. An H1 is optional and must be unique and nonempty if present. Legacy task IDs such as `WB-LITE-003` work. Quote paths containing spaces in the shell.
+
+Exit 0 means no findings. Exit 1 lists file, line, column and rule, including invalid project IDs. Exit 2 indicates unavailable dependencies or invalid input, including absolute paths, empty or dot components, parent traversal and symlinks. A missing command is a separate launcher error. Check PATH in the invoking environment.
+
+### Provision once on Linux or WSL
+
+Use Python 3.14.4 independently of any application. From this Lite checkout, set `TOOLS` to a **new**, short absolute path without whitespace or colons in a trusted private directory outside checkouts. The explicit pip step downloads only hash-pinned wheels for markdown-it-py 4.4.0 and mdurl 0.1.2. Run only with installation and download permission.
+
+```bash
+(
+  set -eu
+  [[ ${TOOLS:?set TOOLS} == /* && $TOOLS != *[[:space:]:]* && ${#TOOLS} -lt 180 ]] || exit 2
+  python3.14 -IB -c 'import sys; sys.exit(sys.version_info[:3] != (3, 14, 4))'
+  mkdir -m 700 -- "$TOOLS"
+  python3.14 -IB -m venv "$TOOLS/venv"
+  "$TOOLS/venv/bin/python" -IB -m pip install --only-binary=:all: --require-hashes -r scripts/requirements-sdlc-document.txt
+  mkdir "$TOOLS/bin"
+  {
+    printf '#!%s/venv/bin/python -IB\n' "$TOOLS"
+    cat scripts/sdlc_document.py
+  } > "$TOOLS/bin/sdlc-document"
+  chmod 700 "$TOOLS/bin/sdlc-document"
+)
+```
+
+After success, use `export PATH="$TOOLS/bin:$PATH"` in the shell and make the same directory available to VS Code. Verify with `command -v sdlc-document`. Use that one installation across repositories without activation. To test the checkout with disposable fixtures on executable local /tmp, run `"$TOOLS/venv/bin/python" -IB tests/test_sdlc_document.py -v`.
+
+### Manual VS Code task
+
+Open one repository root. Merge the task and input from the [template](scripts/vscode/tasks.json) into the respective arrays in your local `.vscode/tasks.json`. Preserve existing settings and entries. If the input ID collides, rename both the new ID and its task reference. Save the active document, choose **Tasks: Run Task → SDLC: Check saved document**, then select its kind. The process runs the same PATH command at the workspace root with two separate arguments. Read diagnostics in the task terminal.

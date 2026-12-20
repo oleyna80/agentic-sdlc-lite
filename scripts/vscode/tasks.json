@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "SDLC: Check saved document",
+            "type": "process",
+            "command": "sdlc-document",
+            "args": ["${input:documentType}", "${relativeFile}"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "always" },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "documentType",
+            "type": "pickString",
+            "description": "Saved SDLC document type",
+            "options": ["intent", "spec", "plan", "work-block", "report"]
+        }
+    ]
+}
