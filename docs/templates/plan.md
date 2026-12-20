@@ -33,6 +33,7 @@ Write only stages needed; W becomes detailed only when actionable. Approved P do
 - **Parallel projects, one writer per path, actual branch/base drift and conflicts:**
 - **Historical legacy approvals and paths retained without migration:**
 - **Material Spec/P revisions require affected Owner/Project Critic decisions; W-only conforming revisions use new W/Stage Critic.**
+- **Integration target, starting base SHA, unfinished dependencies, integration strategy and history to preserve:**
 
 ## Risks, checks and delivery boundaries
 

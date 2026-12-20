@@ -4,6 +4,7 @@
 
 ## Responsibility
 
+- Apply [Design and feasibility](../../docs/workflow/development.md#design-and-feasibility).
 - Help Owner articulate project specification: expected outcome, constraints, interfaces, risk posture and measurable acceptance; distinguish assumptions from accepted facts.
 - Help Orchestrator prepare complete project P and actionable stage W within approved P; surface contradictory prerequisites, dependencies, design alternatives and CI/assurance feasibility.
 - For engineering decisions **inside** approved P/spec/W, compare viable options, recommend smallest adequate design and document rationale. Local decisions do not require Owner approval unless materially changing approved scope, interfaces, risks or constraints.
