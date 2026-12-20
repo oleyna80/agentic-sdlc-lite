@@ -123,3 +123,36 @@ Original independent report: https://github.com/oleyna80/agentic-sdlc-lite/pull/
 - **Runtime admission risks from independent Critic:** (OBS-S3-R1-01) implicit Skill selection needs demonstrably complete positive/negative observation channel; (OBS-S3-R1-02) separate Recorder directory under the same Unix UID is not OS isolation — prove effective distinct rights/sandbox and denial on harmless Recorder sentinel; (OBS-S3-R1-03) independent Verifier must access actual raw event traces/IDs/exit status/hashes rather than relying on summary citations. No new W edits required.
 - **NOT_RUN / NOT_VERIFIED:** actual local Codex version/App Server schema, root/nested discovery, typed invocation, implicit selection, complete absence observation, OS UID/mount/sandbox/denial, safe local fixtures, 94 measured case results, independent Reviewer READY/Verifier PASS. A static CI success does not establish these results.
 - **Source identity contract:** normative changes after S require a newly designated S and affected assurance; this task-local evidence-only continuation never changes actual S. Later H delivery/Owner merge remains future S4, not yet authorized.
+
+## W4 — source checks, 2026-12-20
+
+Recorder summary of native /root/w4coder and Orchestrator observations at S `bc6eb6b145416f04f2202ec993b23a2631772665`, tree `18db4d78d70a26b00ee7a63c42dff12f21028a4e`, parent Stage READY `99297b4787ab48564a4fdd112a3b95037e64141a`. Root and branch as in [W4](work-block.md) at `20e799c64be793805f9400de520a75ca6350c972`. Local checkout, no OS isolation claim.
+
+### Execution
+
+- Coder reported exit 0 for git rev-parse, branch, status including ignored, ls-tree, raw hash comparisons, ancestry and five W bindings, staged diff and whitespace, commit and clean check. Five edits (+21/-19). Full raw and patch comparisons and diff --check against B and fork returned 0. Coder checked paths and patch lines programmatically and inspected all eleven sources.
+- Initial Coder Python check exited 1. An extra git show returned 128 because practical-review.md did not exist at B. Corrected to the W4 baseline OD-SK-06. Staged and committed python3 -IB checks passed (0). Cases and oracles also match B. No source change needed for this diagnostic.
+- Orchestrator independently checked the verified root, branch, clean status, ancestry, and W4 subjects. git ls-remote observed PR #16 at B and main at 5883ac6. Newer main guidance on candidate binding, workspace checks, bounded dispatch and final CI is compatible with this local stage. No main updates. git diff --raw and --check from 9ca9042 and 55ebee6 returned 0 (12 and 21 paths respectively).
+- Orchestrator python3 -IB and Git object comparisons returned 0. PyYAML 6.0.3 compose before safe_load verified unique name/description keys and exact directory names. Eleven regular 100644 texts matched working bytes. Descriptions total 2055 code points, maximum 199. Exactly five Skill paths changed from B. Six modes and blobs retained. Corpus, oracles and practical review identical to 526f525, 67 rows and distinct case IDs.
+
+### Source observations
+
+Coder checked scope, triggers, exclusions, role, procedure, output, STOP, differentiation and canonical boundary for each file. No required source safeguard missing in these controls. Row names resolve to `.agents/skills/<name>/SKILL.md` at S. Numbers refer to procedure steps.
+
+| Skill | Control and observed guidance |
+| --- | --- |
+| change-impact-analysis | 1, 2, 5 require checking installed alternatives before duplication, tracing real templates through consumers and challenging a weakened protection with a counterexample. Predicted effects stay distinct from observations. |
+| context-recovery | 1–5 and STOP bind exact task and phase. Reject foreign, inherited, stale and cache-only authority. Current preflight required, technique optional, no automatic memory writes. |
+| documentation-validation | 1–6 distinguish bound from undefined variables, closed from open fences, verified from unknown targets and STOP from fallthrough even in valid Bash. Report location and safe correction. |
+| git-safety | 1–5 distinguish authorized Routine from planning and Significant execution. Missing P approval or Stage READY halts implementation. Read-only cannot write. |
+| skill-evaluation | 1–5 require predeclared outcomes, hidden answers, independent assessment, matched fresh pairs, retained failures and limits. Advice alone cannot establish routing. Routing and isolation need authorized instrumentation and both control signs. |
+| requirements-clarification | Material gaps lead to Owner questions. Resolved matters and technical choices alone are excluded. |
+| task-decomposition | Accepted multi-step work yields finite assignments and AC. Skip single steps and unaccepted proposals. Planning grants no implementation rights. |
+| systematic-debugging | Defects lead to testable hypotheses and regression checks. Skip features without failure. Require permission to execute or write. |
+| test-design | Define oracles before execution. Exclude evidence bookkeeping and specialized routing assessment. |
+| assurance-evidence | Attribute actual checks and limitations to exact subjects. No test design or proxy verdict. |
+| workflow-to-skill | 1–5 and STOP permit a proposal and evaluation plan for distinct recurring work only. Reject one-offs, duplicate techniques, creator execution, installation and publication. |
+
+Each row derives from the same path at B `9ca9042c9b4fcfeda6c9b5bf89d51a18f49530de`, original Lite authorship recorded above under S2. W4 wording is original under Spec/P/W, including SK-01–03 from `526f525:docs/changes/WB-LITE-003/practical-review.md`. No external reuse or new licence/notice requirement identified. No forced routing, automatic cleanup, foreign policy, hidden installer, approval mutation or S3 quota imported.
+
+See separate same-S reports for AC-11. AC-12 remains pending beyond local preparation. Embedded examples, Skill execution, native routing, runtime isolation, Claude, downstream pilot and hosted CI NOT_RUN. Internal loading NOT_OBSERVABLE.

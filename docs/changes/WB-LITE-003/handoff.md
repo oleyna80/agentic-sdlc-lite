@@ -1,3 +1,12 @@
+# WB-LITE-003 — W4 complete locally, publication pending
+
+2026-12-20 · [OD-SK-07](owner-decisions.md) at `606e4cb6840c0d853bb00b77fe0cc04335effec7` approved P `c82c6e5` and authorized local work through H only. [W4](work-block.md) at `20e799c` binds all predecessors. [STAGE READY](stage-critic.md) at `99297b4` preceded Coder.
+
+- S `bc6eb6b145416f04f2202ec993b23a2631772665` received independent [READY](review.md) then [PASS](verification.md). See [local checkpoint](closeout.md) and [checks](test-evidence.md).
+- Recover H from the external delivery record and verify its parent S and evidence-only diff. PR #16 head B `9ca9042`, main `5883ac6` at last inspection. Refresh before publication. Await explicit publication permission. AC-12, hosted CI and Owner merge GO pending. No runtime campaign or cleanup.
+
+## Historical checkpoints — superseded
+
 # WB-LITE-003 — revised P ready for Owner decision
 
 2026-12-20. Same PR #16 branch, local only. [OD-SK-06](owner-decisions.md) at `526f525719818dde07214e771b73cfd16dbae6ba` accepts Spec `c1c34598438d4efc3a81d09cc48dd99363153102` (blob `8e2bcd42f01b376c065c89161b63b0669b3c0fee`).
