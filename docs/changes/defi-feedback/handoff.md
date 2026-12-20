@@ -1,4 +1,10 @@
-# defi-feedback — Project Critic READY, Owner P decision pending, 2026-12-20
+# defi-feedback — 2026-12-20
+
+## Current summary
+
+Significant project IN_PROGRESS. [Owner approved exact P and stage A](owner-plan.md) at `b2dbb6960f7847fc6f99bb5d7572a71b0943d197`, blob `3b2ca012928144b8e530cd4f9637121661eb46e0`. [W](../defi-feedback-a/work-block.md) at `0bbafb0b0def38a655d91215bac950bb03c0d593`, blob `3c62503340503e60ea59123b8ff4b4610df7ffee`. [Stage A handoff](../defi-feedback-a/handoff.md) records base, verified parents, original reports and checks. Reviewer READY and Verifier PASS on `5287540eeb6dc4fdca0164c11d29a48bc313e90a`. Clean observed predecessor `2659ac966c37036d99a8a0add290c7cfb854bbb9`. Inspect evidence-only delivery, publish one incremental PR and check CI there. Pause after A. No B, C or merge authorized.
+
+## Historical planning checkpoint before P approval
 
 Local significant project in `oleyna80/agentic-sdlc-lite`, branch `docs/defi-feedback`, worktree `/home/azur/Projects/WSL/agentic-sdlc-lite-worktrees/defi-feedback`. Last observed HEAD before this checkpoint is the report commit below. Clean tree and index.
 
