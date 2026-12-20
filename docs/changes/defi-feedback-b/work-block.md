@@ -7,7 +7,7 @@ Deliver stage B saved-document checks in `oleyna80/agentic-sdlc-lite`, project `
 - [Spec R2](../../projects/defi-feedback/spec.md) at `37860fd8c659117e2e410b004490f04e0e8e9a14`, blob `7835497bf049521f22d055f0adc648eb625afc19`, records the Owner's Dec 18 reuse request. [Acceptance](../defi-feedback/owner-spec-r2.md) at `2a5b70c1ae65bdce3651f9d0d77cad1a42c7033e`.
 - [P](../../projects/defi-feedback/plan.md) at `2b72e0e4603953a26956e700fe941cf84f2c6319`, blob `09ebbf7b4791b7eb76f710b478f5e0a98d555533`. [Project Critic READY](../defi-feedback/project-critic-r1.md) at `264ed6bb960b285dd130f13cade88a4da1619cad`, blob `3d8314105150387332d71734799610d63303a107`. [Owner approval and limits](../defi-feedback/owner-plan.md) at `b2dbb6960f7847fc6f99bb5d7572a71b0943d197`, blob `3b2ca012928144b8e530cd4f9637121661eb46e0`.
 
-[Owner accepted A and requested B](../defi-feedback/handoff.md) at `a5502d342bf4690b38716b6df01ae3d07afe63f5`, blob `$(git rev-parse HEAD:docs/changes/defi-feedback/handoff.md)`. A delivery `cc2db6ac14bcadd30fe6461d605cd9e8eb9fe659` passed Lite Checks on draft PR #27. Keep that branch and PR.
+[Owner accepted A and requested B](../defi-feedback/handoff.md) at `a5502d342bf4690b38716b6df01ae3d07afe63f5`, blob `20f19bfe7fd4489b7011d8922fc3b694beb3cef6`. A delivery `cc2db6ac14bcadd30fe6461d605cd9e8eb9fe659` passed Lite Checks on draft PR #27. Keep that branch and PR.
 
 ## B scope and writers
 
