@@ -1,4 +1,14 @@
-# WB-LITE-003 — S3 handoff: Stage Critic READY; full-tree source S fixed; local native preflight pending
+# WB-LITE-003 — proposed revision awaiting exact Owner acceptance
+
+2026-12-20. Owner endorsed practical comparisons and revision drafting on the branch of Draft PR #16 at `9ca9042c9b4fcfeda6c9b5bf89d51a18f49530de`. Local commits only. No push or merge.
+
+- [Practical review](practical-review.md) at `117f9926fc52b2e0e1518be98fd28f72b831afe5`. The two pairs concern the old Skill. No routing or W-S3 acceptance inferred. Validator work is separate in Issue #25.
+- [Candidate Spec](../../projects/wb-lite-003-universal-skills/spec.md) at `c1c34598438d4efc3a81d09cc48dd99363153102`, blob `8e2bcd42f01b376c065c89161b63b0669b3c0fee`. Proposed source-only acceptance, five bounded Skill edits, six unchanged and historical corpus retained. Runtime effectiveness remains unverified.
+- Next decision is exact Spec acceptance. If accepted, revise P, obtain fresh independent Project Critic READY and exact Owner P approval, then W and Stage Critic READY before implementation. No prior approval transfers. S3 execution paused. The earlier next action below is historical.
+
+## Historical S3 checkpoint
+
+WB-LITE-003 — S3 handoff: Stage Critic READY; full-tree source S fixed; local native preflight pending
 
 **2026-10-27.** Repository `oleyna80/agentic-sdlc-lite`, project `wb-lite-003-universal-skills`, task WB-LITE-003, branch `docs/wb-lite-003-universal-skills-spec-20261023`, Draft PR #16. GitHub-connected Recorder has verified W-S3 after independent Stage Critic READY. Any later tool must re-check actual repo/branch/HEAD, rights and competing writers.
 
