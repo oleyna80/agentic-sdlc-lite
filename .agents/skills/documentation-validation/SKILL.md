@@ -19,7 +19,7 @@ A reproduced application defect has no documentation cause, or there is no runna
 
 1. At the exact document revision inspect code fences, Markdown structure, relative links, placeholders and intended copy boundaries.
 2. Statically inspect shell snippets for unset variables, quoting, path/branch/owner preflight, nonzero exit handling and unsafe fallthrough.
-3. Explicitly catch four regression classes: undefined `owned_worktree_path`; unclosed Markdown fence; Git mutation without independently verified destination/repository; syntactically valid Bash preflight that fails to STOP before the following mutation.
+3. Flag any target variable used before binding, an unclosed Markdown fence, or a Git mutation without independent repository and destination checks. Trace each failed check to ensure it halts before mutation, even in valid Bash.
 4. Separate Markdown/static review from `bash -n` syntax inspection and actual fail-closed execution. Syntax success is not a semantic permission or safety proof.
 5. If a separately authorized disposable negative fixture exists, require a verified absolute owned target, exit/failure diagnostic and before/after inventory showing no forbidden mutation; otherwise mark native behavior NOT_RUN.
 6. Report exact location, minimal safe correction, check performed and remaining uncertainty without running embedded examples automatically.

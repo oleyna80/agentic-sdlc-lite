@@ -17,12 +17,12 @@ An obviously local reversible change has no credible downstream coupling, or the
 
 ## Procedure
 
-1. Describe exact proposed before/after behavior, evidence of intent and whether it is accepted or still a proposal.
-2. Trace actual producers, consumers, public interfaces, schemas, configuration, canonical contracts, owners and upstream/downstream dependencies.
+1. Compare current and proposed behavior, intent and approval status. Before adding a component, check the repository and authorized environment for existing tools. Explain any gap that rules out reuse.
+2. Map producers, contracts, consumers and owners. Trace a real template or accepted artifact through affected consumers. Look for valid inputs newly rejected and invalid inputs newly accepted.
 3. Differentiate confirmed effects, credible risk and unknown coupling; assess blast radius, severity, reversibility and cost proportionately.
 4. Compare minimal compatibility/migration/rollback approaches and explicit STOP conditions, without prematurely changing source.
-5. Map affected positive/negative/integration/regression tests and required review; note unaffected surfaces to keep scope finite.
-6. Recommend a bounded Owner/architect decision. After approval, use `task-decomposition` **only if** the accepted change materially needs bounded multi-step planning; do not require another Skill for a safe one-step task.
+5. Map positive, negative, integration and regression tests and required reviews. Use a counterexample to check whether the remedy weakens another protection. Separate predicted results from observations and exclude unaffected surfaces.
+6. Recommend a bounded decision. After approval, consider decomposition only for work that needs multiple steps.
 
 ## Observable output
 

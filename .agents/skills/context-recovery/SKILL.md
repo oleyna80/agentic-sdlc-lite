@@ -17,11 +17,11 @@ Current exact task, contracts, refs and permissions remain freshly verified.
 
 ## Procedure
 
-1. Verify actual repo/project identity; inherited template approvals never apply to a newly derived project without initialization.
+1. Verify repository and project identity. Reject inherited template approvals. Match required decisions and independent reviews to the current task and their exact subjects. Verify Git artifacts by commit, path and blob.
 2. Identify the task, classify routine/significant and identify the **current phase** before evaluating gates. For significant Project P authoring, recover authenticated initiative intent and accepted exact Spec; P/Project Critic/Owner-P decision may still be PENDING or NOT_YET_CREATED. For significant Stage W authoring, bind approved exact parent P/Owner/Spec and identify the proposed W/Stage Critic as PENDING or NOT_YET_CREATED. For **significant implementation**, require exact actionable W and its own Stage Critic READY plus all approved predecessors. For routine work, recover authorized task scope and mark nonrequired P/W/Critic gates NOT_APPLICABLE with reason.
 3. Read actual branch/HEAD, tracked/staged/untracked/ignored files and overlapping writers. Compare them with branch-local handoff; do not trust latest-file or cached status.
 4. Recover root `AGENTS.md`, relevant canonical procedures, finite scope and actual permissions; distinguish source from reports and memory.
-5. State verified facts, missing evidence, safe next step and STOP points. Route any imminent mutation through a fresh `git-safety` preflight.
+5. State verified facts, missing evidence, safe next step and STOP points. Before any authorized mutation, ensure the applicable workspace preflight is current. The `git-safety` technique is optional.
 
 ## Observable output
 

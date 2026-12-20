@@ -1,6 +1,6 @@
 ---
 name: skill-evaluation
-description: "Use to design or assess native discovery, routing, behavior and skill-absent baseline of a specific approved Skill. Skip generic product tests and evidence-only reporting."
+description: "Use to compare advice with and without a specific Skill or test native discovery, routing and behavior. Skip general acceptance tests and evidence bookkeeping."
 ---
 
 # skill-evaluation
@@ -9,28 +9,27 @@ description: "Use to design or assess native discovery, routing, behavior and sk
 
 ## When to use
 
-A concrete newly written or changed Skill requires reproducible native discovery, selection and behavioral assurance.
+A concrete Skill needs a practical comparison or a check of how a runtime handles it.
 
 ## Skip when
 
-No Skill source subject exists, only a generic AC needs tests, or the sole request is to organize already captured checks.
+There is no source to assess, the question concerns product tests alone or only completed checks need recording.
 
 ## Procedure
 
-1. Bind the applicable approved exact source revision and **all Skills in this evaluation's authorized scope**, with their Git blobs, pre-fixed case/oracle revisions, repeat counts, allowed sets, runtime/model/config and task context before scoring. For WB-LITE-003 S3 specifically, bind final source S and all eleven approved Skill blobs.
-2. Only with applicable task authorization and verified native evaluation permissions, assess root/nested discovery, typed explicit, implicit-positive, unrelated/nonmatch, near-match and matching skill-absent baseline cases. WB-LITE-003 S3 requires its independently Stage-READY W-S3; routine workflows use their canonical task route.
-3. Distinguish catalog listing, explicit supplied input, attributable Skill path/event access, user-visible output and inaccessible internal loading; model self-report is not selection evidence.
-4. Require observer positive **and negative completeness** smoke before interpreting absence of an activation. Mark inaccessible mandatory events NOT_OBSERVABLE/BLOCKED, not PASS.
-5. Keep candidate/baseline prompts and applicable instructions equivalent, inventory system/user Skills and collisions, capture before/after effects and raw recorder evidence.
-6. Score against pinned denominators/oracles, retain original failed attempts, do not selectively rerun or silently lower targets. Submit evidence to separately independent Reviewer/Verifier; this technique issues no verdict.
+1. Pin the claim, source blobs, configuration and authorized scope. Before running, fix the question, cases, observable outcomes and scoring rules. Keep expected answers private from participants and use an evaluator independent of the author.
+2. For an authorized real task, compare fresh sessions with and without the pinned Skill. Match inputs, other instructions, model, effort, time budget and rights. For write tasks, request read-only advice or use separately authorized isolation. Advice quality cannot establish activation.
+3. Use only authorized disposable targets with verified write boundaries for native loading tests. For routing or isolation claims, require separately authorized instrumentation with positive and negative controls. Check observer coverage before inferring absence. Inventory competing Skills. As relevant, test root and nested discovery, explicit requests, implicit matches, near misses, unrelated prompts and a Skill-absent baseline.
+4. Distinguish catalog entries, supplied text, observed selection, file access, behavior and OS enforcement. Self-report proves none of these. Mark unexecuted checks NOT_RUN and hidden events NOT_OBSERVABLE. Block claims missing required proof.
+5. Preserve redacted observations, before/after effects, failures, regressions and extra work. Report against the original criteria without selective retries or changing denominators.
 
 ## Observable output
 
-Skill-specific case matrix and measured-or-NOT_RUN selection/behavior/baseline evidence with raw observations, denominators, contamination and limits.
+Claim, versions, matched conditions, results by case, evidence references, limitations and open questions for independent review.
 
 ## STOP and authority
 
-STOP on missing native rights, source/corpus drift, unknown observer completeness, oracle exposure, contaminated comparison or unsafe fixtures. Never fabricate loading traces or independent PASS.
+STOP on missing rights, drift, unsafe fixtures, leaked answers or contaminated comparisons. Stop affected claims on inadequate instrumentation. Treat unauthorized effects as failures and halt. Never issue a self-verdict.
 
 ## Differentiation
 
