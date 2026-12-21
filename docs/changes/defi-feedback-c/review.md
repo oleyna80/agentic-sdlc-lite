@@ -1,30 +1,30 @@
-# Source Review — defi-feedback-c R3
+# Source Review — defi-feedback-c R4
 
 - **Repository / branch** — `oleyna80/agentic-sdlc-lite` / `docs/defi-feedback`
-- **Exact candidate commit SHA** — `82663c25e1f3a91a4a9603f225ba3391a92442fc`
-- **Reviewer identity/session** — independent native `/root/reviewc3`, read-only on shared writable storage
-- **Verdict** — REWORK
+- **Exact candidate commit SHA** — `99255177ab7211bca4766445a3b7b971128329fa`
+- **Reviewer identity/session** — independent native `/root/reviewc4`, read-only on shared writable storage
+- **Verdict** — READY
 
 ## Scope and changed paths
 
-`f738e4d..82663c2` contains `README.md`, executable `scripts/sdlc_preflight.py`, `tests/test_sdlc_preflight.py` and prior review evidence `07be27e`, `025583d`. Verified Spec `37860fd`, P `2b72e0e`, decisions, B acceptance, W `d499f1c` blob `48aa63edb1a73f4cf696ff70531f9df8116d2839` and Stage READY `f738e4d`.
+`f738e4d..9925517` contains `README.md`, executable `scripts/sdlc_preflight.py`, `tests/test_sdlc_preflight.py` and prior review evidence `07be27e`, `025583d`, `c607878`. Verified Spec `37860fd`, P `2b72e0e`, decisions, B acceptance, W `d499f1c` blob `48aa63edb1a73f4cf696ff70531f9df8116d2839` and Stage READY `f738e4d`.
 
 ## Defects, regressions and maintainability
 
-C-R1 and C-R2 corrected. Regression fixtures distinguish whitespace, carriage returns and non-UTF-8 filename bytes across modes.
+C-R1 through C-R3 addressed. Path handling preserves significant whitespace and POSIX bytes. Working checks reject hidden edits before diffing the temporary index. Regressions cover both flags, target snapshots and unaffected staged and committed checks.
 
 ## Security and data effects
 
-Hook, scratch, temporary index and submodule safeguards remain. Working-file protection can miss tracked edits.
+Explicit protection replaces downstream JSON policy. Hook suppression, scratch boundaries, attribute isolation and populated-submodule safeguards remain intact.
 
 ## Blocking findings
 
-**C-R3 — index flags suppress working-file checks.** `scripts/sdlc_preflight.py:907–932,2069–2089,2254–2262` copies index flags unchanged. Aging the copy cannot override `assume-unchanged`. Mark a committed `config.json` with `git update-index --assume-unchanged config.json`, edit its working bytes, then request `--protected-path config.json`. Git can omit it from both tracked and untracked results. Reject such entries before working diffs, cover `skip-worktree` too, and test unchanged target metadata.
+None identified.
 
 ## Tests and evidence reviewed
 
-Clean status, source blobs, README diff, complete DeFi `ae2ae9b` deltas and `git diff --check`. Source only. No tests or CI executed.
+Clean status, checkout hashes against S, README diff, complete script and suite deltas against verified DeFi `ae2ae9b` blobs, state selection, regression inventory and `git diff --check`. Source only. No tests or CI executed.
 
 ## Residual risks
 
-Repeat independent assurance on corrected S.
+Write-set entries also allow descendants. Stable plain-repository assumptions apply. Independent verification on S remains required.
