@@ -288,6 +288,26 @@ def test_custom_protected_glob_and_directory_prefix(tmp_path: Path) -> None:
     assert "FAIL protected-paths" in by_prefix.stdout
 
 
+@pytest.mark.parametrize("spaced", [" config.json", "config.json ", "config.json\r", "dir/ "])
+@pytest.mark.parametrize("change_spaced", [True, False])
+def test_exact_path_whitespace(tmp_path: Path, spaced: str, change_spaced: bool) -> None:
+    plain = "dir/other" if spaced == "dir/ " else "config.json"
+    changed, absent = (spaced, plain) if change_spaced else (plain, spaced)
+    repo = _repo_at(tmp_path, "repo ")
+    base = _commit_file(repo, "README.md", "base\n", "base")
+    head = _commit_file(repo, changed, "{}\n", "change")
+    for mode in ([], ["--index"], ["--head", head]):
+        args = ["--base", base, *mode]
+        ok = _run(repo, *args, "--required-path", changed, "--write-set", changed,
+                  "--protected-path", absent)
+        assert ok.returncode == 0, ok.stdout + ok.stderr
+        failed = _run(repo, *args, "--required-path", absent, "--write-set", absent,
+                      "--protected-path", changed)
+        assert failed.returncode == 1, failed.stdout + failed.stderr
+        for check in ("required-paths", "write-set", "protected-paths"):
+            assert f"FAIL {check}" in failed.stdout, failed.stdout
+
+
 def test_write_set_includes_untracked_worktree_path(tmp_path: Path) -> None:
     repo = _repo(tmp_path)
     _commit_file(repo, "src/allowed.py", "x = 1\n", "base")

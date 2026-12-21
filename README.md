@@ -80,7 +80,7 @@ Choose the approved base explicitly when comparing a whole task. The default bas
 
 Renames count as deletion and addition. Each mode uses its own attributes. Inspect untracked content separately, including whitespace. Ignored untracked paths are outside the changed-path checks.
 
-- Repeat `--write-set` for allowed exact paths or directory prefixes. Repeat `--protected-path` to forbid changes even within that scope. No paths are protected by default. Use exact names, a trailing slash for a directory or quoted case-sensitive globs (`*` can match across slashes).
+- Repeat `--write-set` for allowed exact paths or directory prefixes. Repeat `--protected-path` to forbid changes even within that scope. No paths are protected by default. Quote names containing spaces. Leading and trailing spaces are significant. Use exact names, a trailing slash for a directory or quoted case-sensitive globs (`*` can match across slashes).
 - Check required paths and prospective report collisions in the selected state, e.g. `--report-dir docs/changes/example --report-name review.md`. Explicit `--artifact COMMIT:PATH=BLOB` and `--object REV` always use their named revisions. Supply the expected blob for exact binding.
 - Read the state and coverage lines. Exit 0 means the requested checks passed, 1 indicates failure and 2 indicates a usage or setup error. Resolve unsupported states before relying on results.
 

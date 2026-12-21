@@ -292,16 +292,19 @@ def _bootstrap_env() -> dict[str, str]:
 def _subprocess_git(
     argv: list[str], *, env: dict[str, str], cwd: str | None
 ) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
+    proc = subprocess.run(
         argv,
         cwd=cwd,
         env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
         check=False,
+    )
+    # Text mode would translate carriage returns inside Git pathnames to LF.
+    return subprocess.CompletedProcess(
+        proc.args, proc.returncode,
+        proc.stdout.decode("utf-8", errors="replace"),
+        proc.stderr.decode("utf-8", errors="replace"),
     )
 
 
@@ -756,7 +759,7 @@ def bootstrap_discovery(args: argparse.Namespace, mode: str) -> BootstrapContext
         raise FailClosed(
             "repository", f"not a Git worktree: {args.repo} ({detail or 'discovery failed'})"
         )
-    git_dir = _canon(git_dir_proc.stdout.strip().splitlines()[0])
+    git_dir = _canon(git_dir_proc.stdout.removesuffix("\n"))
     if not os.path.isdir(git_dir):
         raise FailClosed("repository", f"anchored Git directory is not a directory: {git_dir}")
 
@@ -772,7 +775,7 @@ def bootstrap_discovery(args: argparse.Namespace, mode: str) -> BootstrapContext
             "repository",
             f"cannot resolve anchored common Git directory for {args.repo}: {detail}",
         )
-    common_dir = _canon(common_proc.stdout.strip().splitlines()[0])
+    common_dir = _canon(common_proc.stdout.removesuffix("\n"))
     if not os.path.isdir(common_dir):
         raise FailClosed("repository", f"anchored common Git directory is not a directory: {common_dir}")
 
@@ -819,7 +822,7 @@ def bootstrap_discovery(args: argparse.Namespace, mode: str) -> BootstrapContext
             "repository",
             f"not a Git worktree: {args.repo} (anchored worktree root discovery failed: {detail})",
         )
-    worktree_root = _canon(top_proc.stdout.strip().splitlines()[0])
+    worktree_root = _canon(top_proc.stdout.removesuffix("\n"))
     if not os.path.isdir(worktree_root):
         raise FailClosed(
             "repository", f"resolved worktree root is not a directory: {worktree_root}"
@@ -840,17 +843,17 @@ def bootstrap_discovery(args: argparse.Namespace, mode: str) -> BootstrapContext
             )
     elif os.path.isfile(dotgit):
         try:
-            first_line = open(dotgit, "r", encoding="utf-8", errors="replace").readline().strip()
+            first_line = open(dotgit, "r", encoding="utf-8", errors="replace").readline().removesuffix("\n")
         except OSError as exc:
             raise FailClosed(
                 "repository", f"cannot read worktree .git metadata {dotgit}: {exc}"
             ) from exc
-        if not first_line.startswith("gitdir:"):
+        if not first_line.startswith("gitdir: "):
             raise FailClosed(
                 "repository",
                 f"worktree root {worktree_root} .git does not point to anchored Git directory",
             )
-        target = first_line[len("gitdir:") :].strip()
+        target = first_line[len("gitdir: ") :]
         if not os.path.isabs(target):
             target = os.path.join(worktree_root, target)
         if _canon(target) != git_dir:
@@ -1186,7 +1189,7 @@ def resolve_commit_git(git: PostGit, rev: str) -> str:
 
 
 def normalize_repo_path(raw: str, *, allow_glob: bool = False) -> str:
-    value = raw.strip()
+    value = raw
     while value.startswith("./"):
         value = value[2:]
     if not value or value.startswith("/") or value.startswith("\\"):
@@ -2192,7 +2195,7 @@ def _make_protected_result(
     try:
         normalized_patterns: list[str] = []
         for item in patterns:
-            trailing_slash = item.strip().endswith("/")
+            trailing_slash = item.endswith("/")
             pattern = normalize_repo_path(item, allow_glob=True).rstrip("/")
             normalized_patterns.append(f"{pattern}/" if trailing_slash else pattern)
     except ValueError as exc:
