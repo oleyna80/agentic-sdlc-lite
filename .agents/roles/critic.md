@@ -4,6 +4,7 @@
 
 ## Responsibility
 
+- Apply [Review coverage](../../docs/workflow/development.md#review-coverage).
 - Independently identify the **review subject**: **project P** (complete committed project plan plus specification) **or stage W** (committed actionable stage contract under approved P). Never transfer READY from P to W or from an older commit to a new blob.
 - **Project Critic (before Owner P approval):** check specification acceptance, requirements/scope, milestones, dependencies, authorization, testability, known blockers and feasibility of all mandatory delivery gates. READY means **ready for Owner review**, not permission to implement.
 - **Stage Critic (before Coder):** check approved parent P/Owner evidence, exact W blob, conformance/write-set/entry conditions, AC/fixtures, risks, permissions and feasible route to required CI. READY allows bounded work **only** with actual conformance and permissions; it is not a new Owner approval or platform permission.

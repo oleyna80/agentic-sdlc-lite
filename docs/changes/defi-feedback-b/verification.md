@@ -1,0 +1,31 @@
+# Verification — defi-feedback-b
+
+**PASS** for local stage B criteria on S `86dc8c2fbb576a2f38ea7029bc645206c1262d71`, tree `c75e43f2d5ad39be5f0eeda770b622aca4b9d805`. Native Verifier `/root/verifyb`. Orchestrator reported separate same-S Reviewer READY held for transcription. This report records my independent checks on a shared writable filesystem.
+
+## Binding and scope
+
+I verified `oleyna80/agentic-sdlc-lite`, branch `docs/defi-feedback`, root `/home/azur/Projects/WSL/agentic-sdlc-lite-worktrees/defi-feedback`. Git rev-parse, log --raw --no-abbrev and merge-base --is-ancestor confirmed the ordered subjects and blobs in [W](work-block.md) at `f865096527350dbd69837532cd46d337db7179c8`, blob `8fb4ea6f88d366df8b3de653e7faea218a575c2e`. Spec R2 37860fd records the Dec 18 request. Owner acceptance 2a5b70c precedes P 2b72e0e, Project Critic READY 264ed6b and Owner approval b2dbb69. After A delivery cc2db6a the Owner accepted A and requested B in a5502d3. [Stage Critic READY](stage-critic.md) at 7ab7951 immediately precedes S.
+
+## AC-01 — PASS by inspection and link checks
+
+- Compared integrated pilot ae2ae9b via git show of script, requirements, task and test diff. B retains CommonMark T/S/I for project documents, T/S for W and T/R for reports, the file checks and both wheel hashes. The ID comes from the directory. Lite replaces 044/045 downstream samples, filename suffix tests and prefixed W names with portable saved examples, exact filenames, legacy task IDs and nested reports. The old spec accepting an intent filename would contradict Lite's exact kind mapping. Script copies inside projects and direct python3 editor arguments give way to a shared PATH executable and manual template outside ignored settings. No application or pilot dependency.
+- Checked all eleven Skill descriptions against the Spec mapping. Documentation-validation still covers manual semantics and examples. Assurance-evidence binds actual observations. Requirements-clarification, change-impact-analysis and test-design remain prospective. Context-recovery, task-decomposition, systematic-debugging and git-safety keep their separate triggers. Skill-evaluation and workflow-to-skill confer no activation or creation authority. B adds no Skill, role or gate.
+- Python assertions resolved 88 local inline Markdown links in PR-base changed files within Lite, including heading fragments. Confirmed the README example path exists. Recovered truncated text from exact files, including numbered P and README ranges, before concluding.
+
+## AC-05 — PASS by execution
+
+Linux UID 1000, Git 2.53.0, standalone Python 3.14.4 with markdown-it-py 4.4.0 and mdurl 0.1.2. Ran `~/.local/share/agentic-sdlc-lite/document/venv/bin/python -IB tests/test_sdlc_document.py -v` in a minimal environment, exit 0, five tests OK in 9.152 s. Also ran via runpy with a tempfile audit callback, five OK in 8.989 s and all five temporary directories removed. Verified local /tmp tmpfs, private UID-owned 0700 fixtures and isolated fixture Git configuration and hooks.
+
+- test_task parsed the process template and substituted workspace, kind and relative file. One temporary executable with the standalone interpreter and S script served both “first root” and “second root” without activation. CLI and actual task argv matched exit, stdout and stderr for five kinds × two roots × good and blank inputs. Clean inputs returned 0, blank inputs 1. This included WB-LITE-003 and short report.md. Removing the command from PATH separately produced FileNotFoundError naming sdlc-document.
+- test_examples_and_repairs and test_blocks checked precise path, line, column and rule on exit 1 for missing, empty and duplicate headings, empty sections, blank report and Bad--ID. Repaired examples returned 0. Covered LF/CRLF, nested and fenced content and optional report H1.
+- test_refusals confirmed exit 2 with visible stderr and empty stdout for missing parser via -IBS, simulated wrong versions, invalid arguments, wrong kind, missing and malformed files, traversal, absolute paths, symlink leaf and parent, FIFO and control character. test_linked_worktree distinguished saved bytes from HEAD and index in both directions and checked untracked input. Completed child checks compared fixture snapshots including bytes, modes and symlink targets before and after.
+
+## AC-06 — PASS by inspection and execution
+
+- Git status --ignored -suall, diff --name-status, diff --cached --name-status and ls-files --others --exclude-standard showed no overlays. Compared 150 tracked files via ls-tree and hash-object --no-filters before and after tests. Inspected full changes by path, including cumulative guidance and evidence. S adds only the five W source changes. Relative to a5502d3 there are seven paths including W and Stage Critic, relative to local main d3c0daa there are 26. Git diff --check against first parent, stage base and main returned 0. Clean S reconfirmed before report.
+- Extracted all five run bodies from .github/workflows/lite-checks.yml blob `a3e67b594e799b781cc0bad571733e2082631cbf` and ran each via bash -eo pipefail with GITHUB_REPOSITORY set to the verified identity and full checkout history. Canonical files and memory 0, inherited state guard 0, legacy paths 0, hook syntax and modes 0, whitespace 0.
+- Disposable Git history with empty template and isolated hooks and config. From H `722a19722a4a29d034d6a4541e08d81a31b0bd1f` handoff, git rev-parse and cat-file recovered `01ab19773bf0b1612788f48a7a404bb3a26b6895:report`, blob `b1fda84a2a1b9b281d7e9c9c6fcc76357b19b471`, FAIL on 66f1e77. Verified ancestry, corrected source S `7b075476a93c2fd6b4893f0ff3cac2745775c4b7`, PASS report at 79b1ede and H, pending CI and next action check CI. Full git diff S..H changed only report and handoff. Confirmed removal of this private scratch including runner temp. Fixture objects were disposable.
+
+## Limits and next action
+
+No downloads, installation, live editor, network, hosted CI, native Skill routing, OS isolation or savings test. Stable regular files only. No stage C or target commit by Verifier. Orchestrator still needs to check the actual evidence-only S..H and obtain hosted Lite Checks success associated with H on PR #27. Pause after B.

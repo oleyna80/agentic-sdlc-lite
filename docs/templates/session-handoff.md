@@ -15,6 +15,7 @@
 - **Exact source candidate S, separate delivery H and independently inspected S..H changes:**
 - **Executed tests, native vs fixture, numeric results and explicit NOT_RUN/BLOCKED:**
 - **Same-S Reviewer READY / Verifier PASS and original report provenance:**
-- **Live blockers / next permitted action / Owner decisions required:**
+- **Links to original decisions and reports, including earlier failures (commit/path/blob):**
+- **Current summary — latest result, unresolved gap, next permitted action and required Owner decisions:**
 
 Recover authorized task → W → P → Spec/intent via exact Git subjects; missing/bad approval STOP. Neither this handoff nor source ROADMAP/memory may choose a latest or root P for significant work. Do not backfill frozen Spec/P/W with outcomes or merge statuses.

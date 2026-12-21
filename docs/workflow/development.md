@@ -28,6 +28,14 @@ Do not misclassify significant work as routine to bypass gates. Stop the affecte
 
 A standalone routine task needs no project P, separate initiative intent file, ROADMAP, Stage W or Project/Stage Critic unless Owner requires stronger gates. New significant stage work requires approved parent P; existing legacy contracts retain their original provenance.
 
+### Design and feasibility
+
+When drafting a Spec, P or W, check which ADRs apply, their status and the evidence behind them. Trace the simplest adequate design from discovery through cleanup. What concrete failure would each extra mechanism prevent? Distinguish inputs the design promises to reject from states outside its guarantees.
+
+Before promising a nonstandard mandatory check, identify the observable result, its comparison source, required environment and permissions, side effects and cleanup. Escalate missing prerequisites before adopting the criterion. Keep the requirement intact and describe feasibility separately from test results. Continue manual checks when optional aids are absent.
+
+After a correction, replay boundary examples in execution order. Check which failure should surface first and reconcile the change with untouched clauses, summaries and acceptance criteria before dispatch.
+
 ## 3. Autonomous stages: W → Stage Critic → implementation
 
 1. For an actionable stage in approved P, Orchestrator/Architect drafts a **bounded Work Block W** with verified parent P/spec, conformance, entry/dependency conditions, expected outputs, exact write-set, AC/tests, permitted local decisions, risk/escalation and rollback. Future stages remain coarse until actionable. W cannot enlarge approved P.
@@ -43,9 +51,19 @@ Orchestrator owns the whole mission delegated by approved P, through its actiona
 
 **Bounded dispatch:** send role, objective, verified target, exact task/section pointers, write-set, dependencies and expected output/checks; let the agent read the relevant committed artifacts instead of copying all history into each message. Inspect dispatch outcomes. Distinguish oversized message payload, model-context exhaustion, provider quota and ownership conflicts before retrying; shorten payload or restore needed context when appropriate, and stop the affected work for unresolved access/ownership limits. A material budget or permission change needs applicable authorization; no historical provider limit is a portable Lite rule.
 
+### Mission comparison
+
+Before dispatch, the Orchestrator compares both the draft and the assembled mission with the exact applicable parent revisions and Owner decisions. Check outcome, inputs, scope, permitted actions and stops against those limits and actual capabilities. Resolve discrepancies first. Record requested runtime properties, agent self-reports and independently observed behavior separately. If work repeatedly comes back, look for a common cause and consider a simpler solution that preserves the requirements.
+
 ### Candidate and execution root
 
 Before costly assurance, establish the readable committed S, actual inspection/test root and the relevant source/test/configuration bytes against Git. Obtain commit/tree/blob identifiers mechanically, not by transcribing an earlier report. For a checkout, verify HEAD is S and that no relevant staged, unstaged or untracked content overlays it; for an archive or copy, verify its relevant content against S. Run commands in that verified root and retain the candidate binding in the evidence. A missing root/object, mismatched content or unproved attribution means STOP for the affected assurance: never silently fall back to a mutable checkout or newer ref. Preserve invalidated attempts as historical, without reusing their verdicts. Re-establish the binding after root/ref/content changes; this check does not create an isolation boundary.
+
+### Review coverage
+
+Critics, Reviewers and Verifiers track which comparisons remain open separately from what they retrieved. For truncated output, read missing ranges from the same commit, path and blob in numbered chunks. Reconcile adjacent ranges against the full extent, including the first and last lines. Compare recovered clauses with their governing requirements and related text before closing each item.
+
+If retrieval fails, finish accessible comparisons and report the exact missing ranges, affected conclusions and remaining work. Apply the existing role verdict rules. A required comparison left open precludes READY or PASS.
 
 ## 4. Delivery integrity, completion and progression
 
@@ -60,7 +78,7 @@ Before costly assurance, establish the readable committed S, actual inspection/t
 
 - Verify mandatory gate feasibility **during both Project and Stage Critic**, using real repository configuration and any known failures. An acceptance plan with no permitted route to required CI cannot receive an unqualified READY.
 - Preserve original independent reports by exact reachable Git commit/blob. A readable normalized representation may change **only** under explicit authorized scope, with original/new blob mapping, byte-level delta and unaltered findings/verdict. An evidence copy is not the byte-identical original. Do not weaken checks or report FAIL as PASS.
-- For tracked diffs, inspect actual content. Check untracked Markdown **before** staging, staged content only **after authorized staging**; `git diff --no-index` exit 1 alone is not a whitespace failure. Evaluate numeric codes **with diagnostics**. Check full PR-base content/diff, not only the last local commit. Reproduce actual CI step bodies when testing guard behavior; do not substitute a copied mock.
+- Use Git independently of optional helpers to enumerate unstaged, untracked, staged, committed stage and full PR-base paths. Inspect the actual content. Check untracked Markdown **before** staging, staged content only **after authorized staging**; `git diff --no-index` exit 1 alone is not a whitespace failure. Evaluate numeric codes **with diagnostics**. Check full PR-base content/diff, not only the last local commit. Reproduce actual CI step bodies when testing guard behavior; do not substitute a copied mock.
 - If a mandatory role/runtime/CI gate is unavailable, record **NOT_RUN/BLOCKED** and escalate. Optional routine gates can be **NOT_APPLICABLE with rationale**; Owner-required or significant gates cannot.
 - After compaction/resume, re-establish objective, instructions, absolute target, branch/HEAD/status, exact task → W → approved P → accepted Spec/intent binding (for significant work), scope, dirty/untracked paths, durable checkpoint and next action **before any mutation**. Temporary scratch, chat and agent MEMORY are not durable authority.
 - Before Git writes verify expected destination/root/identity/ref and ownership; use explicit `git -C <absolute-verified-task-worktree>`. Before non-Git writes (script/edit/redirect/copy) verify actual destination and all affected paths. Recheck after target/ref/context switch and consequential writes; a stable bounded sequence does not require full preflight per line. Git -C/hooks/prompt text do not enforce OS isolation; one writer per overlapping path.
