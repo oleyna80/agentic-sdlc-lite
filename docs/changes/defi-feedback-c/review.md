@@ -1,30 +1,30 @@
-# Source Review — defi-feedback-c
+# Source Review — defi-feedback-c R2
 
 - **Repository / branch** — `oleyna80/agentic-sdlc-lite` / `docs/defi-feedback`
-- **Exact candidate commit SHA** — `266abca5b1de921eddf21a678369b1b05c448a3b`
-- **Reviewer identity/session** — independent native `/root/reviewc`, read-only on shared writable storage
+- **Exact candidate commit SHA** — `a4b32df177b6fd5d37535b261285fa119442f769`
+- **Reviewer identity/session** — independent native `/root/reviewc2`, read-only on shared writable storage
 - **Verdict** — REWORK
 
 ## Scope and changed paths
 
-`f738e4d..266abca` changes only `README.md`, executable `scripts/sdlc_preflight.py` and `tests/test_sdlc_preflight.py`. Verified root bytes, clean checkout, Spec `37860fd`, P `2b72e0e`, decisions, B acceptance, W `d499f1c` blob `48aa63edb1a73f4cf696ff70531f9df8116d2839` and Stage READY `f738e4d`.
+`f738e4d..a4b32df` contains `README.md`, executable `scripts/sdlc_preflight.py`, `tests/test_sdlc_preflight.py` and prior R1 evidence at `07be27e`. Checked Spec `37860fd`, P `2b72e0e`, decisions, B acceptance, W `d499f1c` blob `48aa63edb1a73f4cf696ff70531f9df8116d2839` and Stage READY `f738e4d`.
 
 ## Defects, regressions and maintainability
 
-Complete comparisons against DeFi `ae2ae9b` show narrow adaptation. Explicit protection replaces the JSON default. Disposable linked repositories and CLI assertions replace checkout and role dependencies. State-specific diff, report and binding logic remains intact.
+C-R1 whitespace substitution is corrected. New regressions distinguish spaced names, carriage returns and ordinary counterparts across all three states. Explicit protection and disposable fixtures replace downstream dependencies.
 
 ## Security and data effects
 
-Temporary index, hook suppression, scratch boundaries, attribute selection and populated-submodule safeguards remain in place. No activation or authority changes.
+Hook, temporary index, scratch and submodule safeguards remain. Path decoding can still defeat protection.
 
 ## Blocking findings
 
-**C-R1 — silent path substitution.** `scripts/sdlc_preflight.py:1188–1190,2157,2194–2197` strips surrounding whitespace from user paths. For an ordinary Linux file named ` config.json` (one leading space), `--protected-path ' config.json'` checks `config.json` instead. A clean-content change to the requested file can therefore receive PASS. Conversely, `--write-set ' config.json'` permits changes to the other name. README line 83 advertises exact names. Preserve significant whitespace or explicitly reject affected inputs. Add disposable regressions distinguishing both names for protection, write-set and required paths.
+**C-R2 — lossy Git path decoding.** `scripts/sdlc_preflight.py:306,2065–2095,2166–2169,2181–2184` replaces invalid UTF-8 bytes with U+FFFD. On Linux, argv preserves byte `0xff` via surrogate escape. An exact protection argument therefore misses that filename, while a write-set containing the replacement character can authorize it. Ordinary POSIX files are in scope. Orchestrator reported a reproduced untracked false PASS. I confirmed the mechanism statically. Preserve filename bytes consistently or fail visibly before comparison. Test both distinct names across all modes.
 
 ## Tests and evidence reviewed
 
-Git status, blob comparisons, full pilot deltas, regression inventory and `git diff --check` inspected. Source-only finding. No tests or CI executed.
+Clean Git status, tracked bytes against HEAD, `git diff --check`, README diff and full script/test deltas against DeFi `ae2ae9b`. Source only. No tests or CI executed.
 
 ## Residual risks
 
-Repeat independent review and verification on corrected S. No runtime or hosted assurance claimed.
+Repeat independent assurance on corrected S.
