@@ -160,6 +160,7 @@ filter.*/diff.external/diff.*.command/diff.*.textconv; repository-local
 core.hooksPath; core.attributesFile and per-worktree/common info/attributes;
 core.autocrlf/core.eol/core.safecrlf/core.filemode/core.ignoreCase/
 core.symlinks/core.excludesFile; diff.ignoreSubmodules and submodule.*.ignore;
+assume-unchanged or skip-worktree entries in worktree mode;
 populated submodule worktree state (modules dir, gitlink working-tree .git,
 local submodule.* config) before worktree path/whitespace diffs (commit/range
 and --index retain changed-gitlink detection; unpopulated gitlink worktree
@@ -1909,6 +1910,24 @@ def _validate_commit_mode_attrs(git: PostGit, head_oid: str) -> str | None:
     return None
 
 
+def _check_worktree_flags(git: PostGit, temp_index: str) -> None:
+    proc = git.run_index_context(
+        ["ls-files", "-v", "-z"], index_file=temp_index, extra_config=[("attr.tree", "")]
+    )
+    if proc.returncode != 0:
+        raise FailClosed("state", f"cannot inspect worktree index flags: {proc.stderr.strip()}")
+    # H is ordinary and M is unmerged. S skips the worktree and lowercase
+    # tags indicate assume-unchanged. Neither is fixed by aging the copy.
+    for entry in proc.stdout.split("\0"):
+        if not entry or entry.startswith(("H ", "M ")):
+            continue
+        raise FailClosed(
+            "state",
+            f"unsupported worktree index entry {entry!r}: assume-unchanged, "
+            "skip-worktree or unknown flags prevent reliable working-file checks",
+        )
+
+
 def _detect_unmerged_index(git: PostGit, temp_index: str) -> list[str]:
     proc = git.run_index_context(
         ["ls-files", "-u", "-z"], index_file=temp_index, extra_config=[("attr.tree", "")]
@@ -2253,6 +2272,7 @@ def execute_checks(
     attr_error: str | None = None
     if mode == "worktree":
         temp_index = scratch.create_index_copy(ctx.git_dir)
+        _check_worktree_flags(git, temp_index)
         _detect_populated_worktree(git, ctx, scratch, temp_index, base_oid)
         attr_error = _validate_worktree_indexed_attrs(git, ctx, temp_index)
     elif mode == "index":

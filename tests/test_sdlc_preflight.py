@@ -798,6 +798,30 @@ def test_worktree_metadata_mtime_autorefresh_and_temp_index_isolation(tmp_path: 
     assert _index_state(repo / ".git" / "index") == index_before
 
 
+@pytest.mark.parametrize("flag,tag", [("assume-unchanged", "h"), ("skip-worktree", "S")])
+def test_worktree_refuses_hidden_edits(tmp_path: Path, flag: str, tag: str) -> None:
+    tmp, env = _safe_env_dirs(tmp_path)
+    repo = _repo(tmp_path)
+    path = "config.json"
+    head = _commit_file(repo, path, "{}\n", "base")
+    _git(repo, "update-index", f"--{flag}", "--", path)
+    _write(repo, path, '{"changed": true} \n')
+    assert _git(repo, "ls-files", "-v", "-z") == f"{tag} {path}\0"
+    args = ["--base", head, "--protected-path", path, "--write-set", "other.txt"]
+    before = _snapshot_tree(repo)
+    refused = _run_preflight(repo, *args, env=env)
+    assert refused.returncode == 2, refused.stdout + refused.stderr
+    assert "FAIL state" in refused.stdout and flag in refused.stdout and path in refused.stdout
+    assert "PASS" not in refused.stdout
+    assert _snapshot_tree(repo) == before
+    for mode in (["--index"], ["--head", head]):
+        result = _run_preflight(repo, *args, *mode, env=env)
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert "PASS protected-paths" in result.stdout
+        assert _snapshot_tree(repo) == before
+    _assert_clean_worktree_files(tmp)
+
+
 def test_cache_tree_and_index_integrity_index_mode(tmp_path: Path) -> None:
     tmp, env = _safe_env_dirs(tmp_path)
     repo = _repo_at(tmp_path / "integrity", "repo")
