@@ -58,3 +58,38 @@ After success, use `export PATH="$TOOLS/bin:$PATH"` in the shell and make the sa
 ### Manual VS Code task
 
 Open one repository root. Merge the task and input from the [template](scripts/vscode/tasks.json) into the respective arrays in your local `.vscode/tasks.json`. Preserve existing settings and entries. If the input ID collides, rename both the new ID and its task reference. Save the active document, choose **Tasks: Run Task → SDLC: Check saved document**, then select its kind. The process runs the same PATH command at the workspace root with two separate arguments. Read diagnostics in the task terminal.
+
+## Optional Git preflight
+
+Use [sdlc_preflight.py](scripts/sdlc_preflight.py) from a repository root to check one Git state at a time. It needs Git and standard-library Python only. It grants no permissions and leaves the existing review and verification steps in place.
+
+```sh
+python3 -IB scripts/sdlc_preflight.py --help
+python3 -IB scripts/sdlc_preflight.py --write-set README.md --protected-path 'config/*.json'
+python3 -IB scripts/sdlc_preflight.py --index --required-path AGENTS.md --protected-path config/
+python3 -IB scripts/sdlc_preflight.py --base HEAD^ --head HEAD --artifact HEAD:README.md --object HEAD
+```
+
+Choose the approved base explicitly when comparing a whole task. The default base is `HEAD`. The last example requires a parent commit.
+
+| Target | Changed paths versus base | Whitespace checked by Git |
+| --- | --- | --- |
+| Default | Working files plus non-ignored untracked names | Tracked changes only |
+| `--index` | Staged index only, even when working bytes were restored | Staged changes only |
+| `--head REV` | Committed tree at REV | Committed changes only |
+
+Renames count as deletion and addition. Each mode uses its own attributes. Inspect untracked content separately, including whitespace. Ignored untracked paths are outside the changed-path checks.
+
+- Repeat `--write-set` for allowed exact paths or directory prefixes. Repeat `--protected-path` to forbid changes even within that scope. No paths are protected by default. Use exact names, a trailing slash for a directory or quoted case-sensitive globs (`*` can match across slashes).
+- Check required paths and prospective report collisions in the selected state, e.g. `--report-dir docs/changes/example --report-name review.md`. Explicit `--artifact COMMIT:PATH=BLOB` and `--object REV` always use their named revisions. Supply the expected blob for exact binding.
+- Read the state and coverage lines. Exit 0 means the requested checks passed, 1 indicates failure and 2 indicates a usage or setup error. Resolve unsupported states before relying on results.
+
+Use stable, ordinary local repositories on Linux or WSL (reference environment Git 2.53.0, Python 3.14.4). The helper disables hooks for its own Git calls, isolates revision lookups and uses temporary index copies for working files and staged checks. Provide a writable scratch directory outside all repositories via `TMPDIR` (fallback order `TEMP`, `TMP`, `/tmp`) and a character-device `/dev/null`.
+
+Linked worktrees are supported within these limits. Local hooksPath, includes, external filters, partial clones and sparse checkouts are among the refused configurations. Working and staged checks require a merged, non-split index. Populated submodules block working-tree diffs. Staged and committed checks compare gitlinks only. See `--help` for details. Concurrent mutation, arbitrary Git extensions and potentially blocking special files such as FIFOs are outside the guarantees.
+
+The [regression suite](tests/test_sdlc_preflight.py) uses disposable repositories, including a linked worktree, and checks CLI guidance directly so it needs no application checkout or role files. Synthetic JSON fixtures exercise explicit protection and the absence of an implicit rule. Run as a non-root user with separately provisioned pytest (tested with 8.4.2) and executable local scratch space.
+
+```sh
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -IB -m pytest -p no:cacheprovider -q tests/test_sdlc_preflight.py
+```
