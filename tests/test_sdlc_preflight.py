@@ -308,6 +308,41 @@ def test_exact_path_whitespace(tmp_path: Path, spaced: str, change_spaced: bool)
             assert f"FAIL {check}" in failed.stdout, failed.stdout
 
 
+@pytest.mark.parametrize("change_raw", [True, False])
+def test_distinct_posix_filename_bytes(tmp_path: Path, change_raw: bool) -> None:
+    raw = os.fsdecode(b"config-\xff")
+    replacement = "config-\ufffd"
+    changed, absent = (raw, replacement) if change_raw else (replacement, raw)
+    main = _repo_at(tmp_path, os.fsdecode(b"main-\xff"))
+    base = _commit_file(main, "README.md", "base\n", "base")
+    repo = tmp_path / "linked"
+    _git(main, "worktree", "add", "-q", "--detach", str(repo), base)
+    _write(repo, changed, "{}\n")
+
+    def check(*mode: str) -> None:
+        cmd = [sys.executable, str(SCRIPT), "--repo", str(repo), "--base", base, *mode]
+        ok = subprocess.run(
+            [*cmd, "--write-set", changed, "--protected-path", absent, "--required-path", changed],
+            capture_output=True, timeout=20,
+        )
+        assert ok.returncode == 0, (ok.stdout, ok.stderr)
+        failed = subprocess.run(
+            [*cmd, "--write-set", absent, "--protected-path", changed, "--required-path", absent],
+            capture_output=True, timeout=20,
+        )
+        assert failed.returncode == 1, (failed.stdout, failed.stderr)
+        assert b"path outside write-set: " + os.fsencode(changed) in failed.stdout
+        assert b"protected path changed: " + os.fsencode(changed) in failed.stdout
+        assert b"FAIL required-paths" in failed.stdout
+
+    check()  # Untracked working file.
+    _git(repo, "add", "--", changed)
+    check()
+    check("--index")
+    _git(repo, "commit", "-q", "-m", "change")
+    check("--head", "HEAD")
+
+
 def test_write_set_includes_untracked_worktree_path(tmp_path: Path) -> None:
     repo = _repo(tmp_path)
     _commit_file(repo, "src/allowed.py", "x = 1\n", "base")

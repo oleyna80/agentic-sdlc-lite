@@ -300,11 +300,12 @@ def _subprocess_git(
         stderr=subprocess.PIPE,
         check=False,
     )
-    # Text mode would translate carriage returns inside Git pathnames to LF.
+    # Match POSIX argv/filesystem decoding, including surrogateescape for
+    # non-UTF-8 names. Text mode would also translate embedded CR to LF.
     return subprocess.CompletedProcess(
         proc.args, proc.returncode,
-        proc.stdout.decode("utf-8", errors="replace"),
-        proc.stderr.decode("utf-8", errors="replace"),
+        os.fsdecode(proc.stdout),
+        os.fsdecode(proc.stderr),
     )
 
 
@@ -843,7 +844,8 @@ def bootstrap_discovery(args: argparse.Namespace, mode: str) -> BootstrapContext
             )
     elif os.path.isfile(dotgit):
         try:
-            first_line = open(dotgit, "r", encoding="utf-8", errors="replace").readline().removesuffix("\n")
+            with open(dotgit, "rb") as pointer:
+                first_line = os.fsdecode(pointer.readline().removesuffix(b"\n"))
         except OSError as exc:
             raise FailClosed(
                 "repository", f"cannot read worktree .git metadata {dotgit}: {exc}"
